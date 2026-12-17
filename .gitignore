@@ -2,3 +2,5 @@ telegram.env
 .env
 __pycache__/
 *.pyc
+watch.log
+run_watch.ps1

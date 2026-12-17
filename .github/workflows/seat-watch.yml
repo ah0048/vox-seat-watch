@@ -1,0 +1,25 @@
+name: VOX seat watch
+
+on:
+  schedule:
+    - cron: "2-59/10 * * * *"   # every 10 minutes (GitHub may start runs a few minutes late)
+  workflow_dispatch:             # lets you start it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vox-seat-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run seat watcher
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 -I -u seat_watch.py
