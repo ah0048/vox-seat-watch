@@ -1,8 +1,6 @@
 name: VOX seat watch
 
 on:
-  schedule:
-    - cron: "7,17,27,37,47,57 * * * *"   # every 10 minutes (GitHub may start runs a few minutes late)
   workflow_dispatch:             # lets you start it by hand from the Actions tab
 
 permissions:
